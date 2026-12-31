@@ -20,7 +20,8 @@ let h=new Html5Qrcode('reader');
 h.start({facingMode:'environment'},{fps:10,qrbox:230},async txt=>{
 if(done)return;done=true;await h.stop();
 let p=txt.split('|');ms.textContent='جاري تسجيل حضورك في '+p[1]+'...';
-await fetch('https://ntfy.sh/hodori-mh33-'+p[0],{method:'POST',body:JSON.stringify({name:sn.value,num:su.value,subject:p[1]})});
-ms.textContent='✅ تم تسجيل حضورك في '+p[1];
+try{let m=encodeURIComponent(JSON.stringify({name:sn.value,num:su.value,subject:p[1]}));
+await fetch('https://ntfy.sh/hodori-mh33-'+p[0]+'/publish?message='+m);
+ms.textContent='✅ تم تسجيل حضورك في '+p[1]}catch(e){ms.textContent='❌ ما اتسجل، جرّب تاني'}
 },()=>{})}
 </script></body></html>
