@@ -27,7 +27,7 @@ async function start(){
   }
 }
 let scanner;
-function start(){if(!name.value||!num.value){msg.textContent='اكتب الاسم والرقم الجامعي أولاً';return}
+function startOld(){if(!name.value.trim()||!num.value.trim()){msg.textContent='اكتب الاسم والرقم الجامعي أولاً';return;}
 localStorage.setItem('name',name.value);localStorage.setItem('num',num.value);
 scanner=new Html5Qrcode('reader');
 scanner.start({facingMode:'environment'},{fps:10,qrbox:230},async txt=>{
