@@ -2,5 +2,27 @@
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حضوري دكتور</title><meta name="theme-color" content="#0b7a55">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>body{font-family:sans-serif;background:#f2f7f4;margin:0;padding:20px}.card{background:#fff;max-width:460px;margin:auto;padding:20px;border-radius:16px}h1,h2{color:#0b7a55}input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;box-sizing:border-box;font-size:16px}input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0}.day{border:
+<style>body{font-family:sans-serif;background:#f2f7f4;margin:0;padding:20px}.card{background:#fff;max-width:460px;margin:auto;padding:20px;border-radius:16px}h1,h2{color:#0b7a55}input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;box-sizing:border-box;font-size:16px}input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0}.day{border:2px solid #0b7a55;border-radius:12px;padding:12px;margin:12px 0}#qr{text-align:center}</style>
+</head><body><div class="card">
+<div id="login"><h1>حضوري دكتور 👨‍🏫</h1>
+<input id="user" placeholder="اسم المستخدم">
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button onclick="enter()">دخول</button><p id="msg"></p></div>
+<div id="app" style="display:none"><h1>المواد</h1><div id="subs"></div>
+<div id="detail"></div></div></div>
+<script>
+let subjects=['فيزياء 1','E','حسبان 1','جبر خطي 1','استاتيكا 1','حاسوب 1','رسم هندسي'];
+function enter(){if(user.value=='doctor'&&pass.value=='123456'){login.style.display='none';app.style.display='block';
+subs.innerHTML=subjects.map((s,i)=>'<button onclick="openSub('+i+')">'+s+'</button>').join('')}
+else msg.textContent='اسم المستخدم أو كلمة المرور غلط ❌'}
+async function openSub(i){let s=subjects[i];let data=i+'|'+s+'|'+Math.floor(1000+Math.random()*9000);
+detail.innerHTML='<h2>'+s+'</h2><div id="qr"><img width="230" src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data='+encodeURIComponent(data)+'"></div><button onclick="openSub('+i+')">🔄 تحديث الحضور</button><div id="days">جاري التحميل...</div>';
+let r=await fetch('https://ntfy.sh/hodori-mh33-'+i+'/json?poll=1&since=7d');let t=await r.text();
+let groups={};
+t.trim().split('\n').forEach(l=>{if(!l)return;try{let m=JSON.parse(l);if(m.event!='message')return;let a=JSON.parse(m.message);
+let d=new Date(m.time*1000).toLocaleDateString('ar-EG');(groups[d]=groups[d]||[]).push(a)}catch(e){}});
+let today=new Date().toLocaleDateString('ar-EG');
+let html='<div class="day"><h3>📅 اليوم '+today+'</h3>'+((groups[today]||[]).map((a,n)=>'<p>'+(n+1)+'. '+a.name+' - '+a.num+'</p>').join('')||'<p>لسه ما في حضور</p>')+'</div>';
+Object.keys(groups).filter(d=>d!=today).reverse().forEach(d=>{html+='<div class="day"><h3>📅 '+d+'</h3>'+groups[d].map((a,n)=>'<p>'+(n+1)+'. '+a.name+' - '+a.num+'</p>').join('')+'</div>'});
+document.getElementById('days').innerHTML=html}
+</script></body></html>
