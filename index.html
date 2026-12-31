@@ -1,45 +1,23 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حضوري</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b7a55">
-<style>
-body{font-family:sans-serif;background:#f2f7f5;margin:0;padding:20px;text-align:center}
-.card{background:#fff;max-width:420px;margin:30px auto;padding:25px;border-radius:20px;box-shadow:0 4px 20px #0002}
-h1{color:#0b7a55}input,button{width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:12px;box-sizing:border-box}
-input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0;font-weight:bold}
-#code{font-size:42px;letter-spacing:6px;color:#0b7a55;font-weight:bold}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>حضوري ✅</h1>
-<div id="student">
-<input id="name" placeholder="اسم الطالب">
-<input id="num" placeholder="الرقم الجامعي" inputmode="numeric">
-<input id="att" placeholder="كود الحضور" inputmode="numeric">
-<button onclick="save()">تسجيل الحضور</button>
-<p id="msg"></p>
-</div>
-<div id="doctor" style="display:none">
-<p>كود الحضور</p><div id="code"></div>
-<button onclick="gen()">كود جديد</button>
-</div>
-</div>
+<title>حضوري طالب</title><meta name="theme-color" content="#0b7a55">
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>body{font-family:sans-serif;background:#f2f7f4;margin:0;padding:20px}.card{background:#fff;max-width:420px;margin:auto;padding:20px;border-radius:16px}h1{color:#0b7a55}input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;box-sizing:border-box;font-size:16px}input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0}#sub{font-size:22px;text-align:center;color:#0b7a55;font-weight:bold}</style>
+</head><body><div class="card">
+<h1>حضوري طالب 🎓</h1>
+<input id="name" placeholder="اسمك الكامل">
+<input id="num" placeholder="الرقم الجامعي">
+<div id="sub"></div>
+<button onclick="scan()">📷 امسح باركود المادة</button>
+<div id="reader"></div>
+<button onclick="attend()">سجل حضوري</button>
+<p id="msg"></p></div>
 <script>
-const q=new URLSearchParams(location.search);
-if(q.get('mode')==='doctor'){student.style.display='none';doctor.style.display='block';gen()}
-function gen(){code.textContent=Math.floor(100000+Math.random()*900000)}
-name.value=localStorage.name||'';num.value=localStorage.num||'';
-function save(){
- if(!name.value||!num.value||!att.value){msg.textContent='املأ كل الخانات';return}
- localStorage.name=name.value;localStorage.num=num.value;
- msg.textContent='تم تسجيل حضورك يا '+name.value+' ✅';
-}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script>
-</body>
-</html>
+let subject='',idx='';
+function scan(){let s=new Html5Qrcode('reader');s.start({facingMode:'environment'},{fps:10,qrbox:220},t=>{let p=t.split('|');idx=p[0];subject=p[1];sub.textContent='المادة: '+subject;s.stop();msg.textContent='اتقرأ ✅ دوس سجل حضوري'},e=>{})}
+async function attend(){if(!name.value||!num.value||!subject){msg.textContent='اكتب اسمك ورقمك وامسح الباركود ❌';return}
+msg.textContent='جاري التسجيل...';
+await fetch('https://ntfy.sh/hodori-mh33-'+idx,{method:'POST',body:JSON.stringify({name:name.value,num:num.value,sub:subject})});
+msg.textContent='اتسجل حضورك في '+subject+' ✅'}
+</script></body></html>
