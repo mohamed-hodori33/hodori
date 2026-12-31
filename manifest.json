@@ -1,0 +1,17 @@
+{
+  "name": "حضوري",
+  "short_name": "حضوري",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f5",
+  "theme_color": "#0b7a55",
+  "icons": [
+    {
+      "src": "https://github.com/mohamed-hodori33.png",
+      "sizes": "460x460",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
