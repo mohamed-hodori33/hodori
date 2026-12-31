@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+د<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حضوري دكتور</title><meta name="theme-color" content="#0b7a55">
@@ -17,7 +17,7 @@ subs.innerHTML=subjects.map((s,i)=>'<button onclick="openSub('+i+')">'+s+'</butt
 else msg.textContent='اسم المستخدم أو كلمة المرور غلط ❌'}
 async function openSub(i){let s=subjects[i];let data=i+'|'+s+'|'+Math.floor(1000+Math.random()*9000);
 detail.innerHTML='<h2>'+s+'</h2><div id="qr"><img width="230" src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data='+encodeURIComponent(data)+'"></div><button onclick="openSub('+i+')">🔄 تحديث الحضور</button><div id="days">جاري التحميل...</div>';
-let r=await fetch('https://ntfy.sh/hodori-mh33-'+i+'/json?poll=1&since=7d');let t=await r.text();
+let r=await fetch('https://ntfy.sh/hodori-mh33-'+i+'/json?poll=1&since=168h');let t=await r.text();
 let groups={};
 t.trim().split('\n').forEach(l=>{if(!l)return;try{let m=JSON.parse(l);if(m.event!='message')return;let a=JSON.parse(m.message);
 let d=new Date(m.time*1000).toLocaleDateString('ar-EG');(groups[d]=groups[d]||[]).push(a)}catch(e){}});
