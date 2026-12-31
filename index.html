@@ -3,21 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حضوري طالب</title><meta name="theme-color" content="#0b7a55">
 <script src="https://unpkg.com/html5-qrcode"></script>
-<style>body{font-family:sans-serif;background:#f2f7f4;margin:0;padding:20px}.card{background:#fff;max-width:420px;margin:auto;padding:20px;border-radius:16px}h1{color:#0b7a55}input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;box-sizing:border-box;font-size:16px}input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0}#sub{font-size:22px;text-align:center;color:#0b7a55;font-weight:bold}</style>
+<style>body{font-family:sans-serif;background:#f2f7f4;margin:0;padding:20px}.card{background:#fff;max-width:420px;margin:auto;padding:20px;border-radius:16px}h1{color:#0b7a55}input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;box-sizing:border-box;font-size:16px}input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0}#msg{font-size:20px;text-align:center;font-weight:bold}</style>
 </head><body><div class="card">
 <h1>حضوري طالب 🎓</h1>
 <input id="name" placeholder="اسمك الكامل">
 <input id="num" placeholder="الرقم الجامعي">
-<div id="sub"></div>
 <button onclick="scan()">📷 امسح باركود المادة</button>
-<div id="reader"></div>
-<button onclick="attend()">سجل حضوري</button>
-<p id="msg"></p></div>
+<div id="reader"></div><p id="msg"></p></div>
 <script>
-let subject='',idx='';
-function scan(){let s=new Html5Qrcode('reader');s.start({facingMode:'environment'},{fps:10,qrbox:220},t=>{let p=t.split('|');idx=p[0];subject=p[1];sub.textContent='المادة: '+subject;s.stop();msg.textContent='اتقرأ ✅ دوس سجل حضوري'},e=>{})}
-async function attend(){if(!name.value||!num.value||!subject){msg.textContent='اكتب اسمك ورقمك وامسح الباركود ❌';return}
-msg.textContent='جاري التسجيل...';
-await fetch('https://ntfy.sh/hodori-mh33-'+idx,{method:'POST',body:JSON.stringify({name:name.value,num:num.value,sub:subject})});
-msg.textContent='اتسجل حضورك في '+subject+' ✅'}
+name.value=localStorage.name||'';num.value=localStorage.num||'';
+function scan(){if(!name.value||!num.value){msg.textContent='اكتب اسمك ورقمك أولاً ❌';return}
+localStorage.name=name.value;localStorage.num=num.value;
+let s=new Html5Qrcode('reader');
+s.start({facingMode:'environment'},{fps:10,qrbox:220},async t=>{
+await s.stop();let p=t.split('|');
+msg.textContent='جاري تسجيل حضورك في '+p[1]+'...';
+await fetch('https://ntfy.sh/hodori-mh33-'+p[0],{method:'POST',body:JSON.stringify({name:name.value,num:num.value,sub:p[1]})});
+msg.textContent='✅ اتسجل حضورك في '+p[1]},e=>{})}
 </script></body></html>
