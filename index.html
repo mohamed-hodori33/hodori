@@ -12,7 +12,20 @@
 <button onclick="start()">📷 مسح باركود المحاضرة</button>
 <div id="reader"></div><p id="msg"></p></div>
 <script>
-name.value=localStorage.getItem('name')||'';num.value=localStorage.getItem('num')||'';
+async function start(){
+  const n=document.getElementById('name').value.trim();
+  const u=num.value.trim();
+  if(!n||!u){msg.textContent='اكتب الاسم والرقم الجامعي أولاً';return;}
+  localStorage.setItem('name',n);
+  localStorage.setItem('num',u);
+  msg.textContent='وجّه الكاميرا للباركود';
+  scanner=new Html5Qrcode('reader');
+  try{
+    await scanner.start({facingMode:'environment'},{fps:10,qrbox:250},onScan);
+  }catch(e){
+    msg.textContent='اسمح بالكاميرا من إعدادات المتصفح';
+  }
+}
 let scanner;
 function start(){if(!name.value||!num.value){msg.textContent='اكتب الاسم والرقم الجامعي أولاً';return}
 localStorage.setItem('name',name.value);localStorage.setItem('num',num.value);
