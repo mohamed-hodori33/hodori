@@ -1,1 +1,1 @@
-{"id":"./index.html","name":"حضوري","short_name":"حضوري","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f2f7f4","theme_color":"#0b7a55","dir":"rtl","lang":"ar","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"id":"./index.html","name":"طالب","short_name":"طالب","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f2f7f4","theme_color":"#0b7a55","dir":"rtl","lang":"ar","icons":[{"src":"icon-student.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
