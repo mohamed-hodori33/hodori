@@ -6,20 +6,21 @@
 <script src="https://unpkg.com/html5-qrcode"></script>
 <style>body{font-family:sans-serif;background:#f2f7f4;margin:0;padding:20px}.card{background:#fff;max-width:460px;margin:auto;padding:20px;border-radius:16px}h1{color:#0b7a55}input,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;box-sizing:border-box;font-size:16px}input{border:1px solid #ccc}button{background:#0b7a55;color:#fff;border:0}#msg{font-weight:bold;text-align:center}</style>
 </head><body><div class="card"><h1>حضوري 🎓</h1>
-<input id="name" placeholder="الاسم الكامل">
-<input id="num" placeholder="الرقم الجامعي">
+<input id="sname" placeholder="الاسم الكامل">
+<input id="snum" placeholder="الرقم الجامعي">
 <button onclick="scan()">📷 امسح باركود المادة</button>
 <div id="reader"></div><p id="msg"></p></div>
 <script>
-name.value=localStorage.name||'';num.value=localStorage.num||'';
+let sn=document.getElementById('sname'),su=document.getElementById('snum'),ms=document.getElementById('msg');
+sn.value=localStorage.sname||'';su.value=localStorage.snum||'';
 let done=false;
-function scan(){if(!name.value||!num.value){msg.textContent='اكتب اسمك ورقمك أولاً ⚠️';return}
-localStorage.name=name.value;localStorage.num=num.value;done=false;
+function scan(){if(!sn.value||!su.value){ms.textContent='اكتب اسمك ورقمك أولاً ⚠️';return}
+localStorage.sname=sn.value;localStorage.snum=su.value;done=false;
 let h=new Html5Qrcode('reader');
 h.start({facingMode:'environment'},{fps:10,qrbox:230},async txt=>{
 if(done)return;done=true;await h.stop();
-let p=txt.split('|');msg.textContent='جاري تسجيل حضورك في '+p[1]+'...';
-await fetch('https://ntfy.sh/hodori-mh33-'+p[0],{method:'POST',body:JSON.stringify({name:name.value,num:num.value,subject:p[1]})});
-msg.textContent='✅ تم تسجيل حضورك في '+p[1];
+let p=txt.split('|');ms.textContent='جاري تسجيل حضورك في '+p[1]+'...';
+await fetch('https://ntfy.sh/hodori-mh33-'+p[0],{method:'POST',body:JSON.stringify({name:sn.value,num:su.value,subject:p[1]})});
+ms.textContent='✅ تم تسجيل حضورك في '+p[1];
 },()=>{})}
 </script></body></html>
